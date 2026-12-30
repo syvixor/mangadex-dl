@@ -4,6 +4,7 @@ command-line tool to download single or multiple manga chapters from mangadex wi
 
 ### 🪐 Features
 
+- Full-screen TUI with interactive selection, scrolling lists, and live progress.
 - Bulk download multiple chapters at once.
 - Choose specific chapters interactively.
 - Supports multiple languages.
@@ -13,21 +14,34 @@ command-line tool to download single or multiple manga chapters from mangadex wi
 - Continuous download sessions
 ### 🧩 Requirements
 
-- Python `3.7` or higher
+- Python `3.11` or higher
+- [uv](https://docs.astral.sh/uv/)
 
-Dependencies are automatically installed with `pip`:
+Dependencies are automatically installed with `uv`:
 
 - `requests`
 - `tqdm`
 - `questionary`
+- `prompt_toolkit`
 
 ### 🚀 Installation
 
+Install with uv:
+
 ```bash
-pip install mangadex-dl
+uv tool install mangadex-dl
 ```
 
-> 🔒 Make sure you have Python 3.7+ and pip installed.
+Or install from a local clone:
+
+```bash
+git clone https://github.com/syvixor/mangadex-dl.git
+cd mangadex-dl
+uv sync
+uv run mangadex-dl
+```
+
+> 🔒 Make sure you have Python 3.11+ and uv installed.
 
 ### 💎 Supported Languages
 
@@ -61,7 +75,7 @@ Once installed, run the command:
 mangadex-dl
 ```
 
-You’ll be prompted with two modes:
+You’ll enter the full-screen TUI and choose between two modes:
 
 - **Solo** → Download by chapter ID.
 - **Bulk** → Download by manga ID and select chapters from an interactive list.
@@ -72,6 +86,20 @@ You'll also be asked to choose the archive format:
 - **cbz** → A ZIP archive with a `.cbz` extension.
 
 The result will be `.zip` or `.cbz` archives containing clean, ordered images of the manga chapter(s).
+
+### ⌨️ TUI Controls
+
+| Key | Action |
+|-----|--------|
+| `↑` / `↓` or `j` / `k` | Move through options and lists |
+| `Space` | Toggle language or chapter selection |
+| `←` / `→` or `h` / `l` | Choose Yes or No |
+| `Enter` | Confirm / start download / confirm Continue |
+| `Backspace` | Delete a character from ID input |
+| `Esc` | Go back / cancel |
+| `Ctrl+C` / `Ctrl+Q` | Quit |
+
+After each download, choose **Yes** to continue from the mode selection or **No** to exit.
 
 ### ❓ Example
 
